@@ -183,7 +183,7 @@ int bs_rank(const BST *ptree, int x)
             p = p->L;
         }
         else {
-            rank += getLen(p->L) + 1;
+            rank += getlen(p->L) + 1;
 
             if (x == p->x)
                 return rank;
