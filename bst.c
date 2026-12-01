@@ -172,7 +172,7 @@ void bs_inorder(const BST *ptree)
   `x`-ийг оролцуулаад өмнө хэдэн тоо байх вэ? гэсэн үг.
   `x` утга заавал модонд байх албагүй.
  */
-int bs_rank(const BST *ptree, int x)
+
 int bs_rank(const BST *ptree, int x)
 {
     Elm *p = ptree->root;
