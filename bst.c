@@ -29,11 +29,23 @@ void update(Elm *p){
 }
 Elm *insert(Elm *p, int x)
 {
+        if (p == NULL) {
+        Elm *newNode = malloc(sizeof(Elm));
 
+        if (newNode == NULL)
+            return NULL;
 
-    if (x < p->x)
-        p->L = insert(p->L, x);
+        newNode->x = x;
+        newNode->len = 1;
+        newNode->height = 1;
+        newNode->L = NULL;
+        newNode->R = NULL;
 
+        return newNode;
+    }
+
+        if (x < p->x)
+              p->L = insert(p->L, x);
     else if (x > p->x)
         p->R = insert(p->R, x);
 
