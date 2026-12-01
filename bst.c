@@ -13,7 +13,7 @@ void bs_put(BST *ptree, int x)
 
 /*
   `ptree`-ийн зааж байгаа модноос `x` утгыг хайн олдсон оройн `Elm*` хаягийг буцаана.
-  Олдохгүй бол `NULL` хаягийг буцаана.
+  Олдохгүй бол `NULL` хаягийг буцаана.sssssssssssssssdww
   Мод дандаа ялгаатай элементүүд хадгална гэж үзэж болно.
  */
 Elm *bs_get(const BST *ptree, int x)
@@ -93,4 +93,25 @@ Elm *bs_ceiling(const BST *ptree, int x)
 int bs_height(const BST *ptree, int x)
 {
         // Функцийг хэрэгжүүлнэ үү
+}
+int getlen(Elm *p) {
+        if(p==NULL)
+                return 0;
+        return p->len;
+}
+int getheight(Elm *p) {
+        if(p==NULL)
+                return 0;
+        return p->height;
+}
+int max(int a,int b){
+        if (a>b)
+                return a;
+        return b;
+}
+void uptade(Elm *p){
+        if (p==NULL)
+                return;
+        p->len=1+getlen(p->L)+getlen(p->R);
+        p->height=1+max(getheight(p->L),getheight(p->R));
 }
