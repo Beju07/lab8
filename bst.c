@@ -84,9 +84,49 @@ Elm *bs_get(const BST *ptree, int x)
   Устгах функц: ХХМноос `x` утгыг хайж олоод устгана.
   Олдохгүй бол юу ч хийхгүй.
  */
+Elm *deleteNode(Elm *p, int x)
+{
+    if (p == NULL)
+        return NULL;
+
+    if (x < p->x) {
+        p->L = deleteNode(p->L, x);
+    }
+    else if (x > p->x) {
+        p->R = deleteNode(p->R, x);
+    }
+    else {
+        // Case 1 and Case 2
+        if (p->L == NULL) {
+            Elm *temp = p->R;
+            free(p);
+            return temp;
+        }
+
+        if (p->R == NULL) {
+            Elm *temp = p->L;
+            free(p);
+            return temp;
+        }
+
+        // Case 3: Two children
+        Elm *temp = p->R;
+
+        while (temp->L != NULL)
+            temp = temp->L;
+
+        p->x = temp->x;
+        p->R = deleteNode(p->R, temp->x);
+    }
+
+    update(p);
+
+    return p;
+}
+
 void bs_del(BST *ptree, int x)
 {
-        // Функцийг хэрэгжүүлнэ үү
+    ptree->root = deleteNode(ptree->root, x);
 }
 
 /*
@@ -95,9 +135,17 @@ void bs_del(BST *ptree, int x)
  */
 int bs_delMin(BST *ptree)
 {
-        // Функцийг хэрэгжүүлнэ үү
-}
+    Elm *p = ptree->root;
 
+    while (p->L != NULL)
+        p = p->L;
+
+    int x = p->x;
+
+    bs_del(ptree, x);
+
+    return x;
+}
 /*
   ХХМыг inorder дарааллаар, нэг мөрөнд нэг утга хэвлэнэ.
  */
