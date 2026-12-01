@@ -149,11 +149,23 @@ int bs_delMin(BST *ptree)
 /*
   ХХМыг inorder дарааллаар, нэг мөрөнд нэг утга хэвлэнэ.
  */
-void bs_inorder(const BST *ptree)
+void inorder(Elm *p)
 {
-        // Функцийг хэрэгжүүлнэ үү
+    if (p == NULL)
+        return;
+
+    inorder(p->L);
+
+    printf("%d %d %d\n",
+           p->x, p->len, p->height);
+
+    inorder(p->R);
 }
 
+void bs_inorder(const BST *ptree)
+{
+    inorder(ptree->root);
+}
 /*
   ХХМноос `x` утгаас эрс бага буюу тэнцүү байх хэдэн орой байгааг олж буцаана.
   Өөрөөр хэлбэл хоёртын хайлтын модны утгуудыг өсөх дарааллаар байрлуулбал
@@ -161,10 +173,27 @@ void bs_inorder(const BST *ptree)
   `x` утга заавал модонд байх албагүй.
  */
 int bs_rank(const BST *ptree, int x)
+int bs_rank(const BST *ptree, int x)
 {
-        // Функцийг хэрэгжүүлнэ үү
-}
+    Elm *p = ptree->root;
+    int rank = 0;
 
+    while (p != NULL) {
+        if (x < p->x) {
+            p = p->L;
+        }
+        else {
+            rank += getLen(p->L) + 1;
+
+            if (x == p->x)
+                return rank;
+
+            p = p->R;
+        }
+    }
+
+    return rank;
+}
 /*
   ХХМноос `x` утгатай оройг хайж олоод, тухайн оройд суурилсан
   дэд модонд хэдэн орой байгааг олж буцаана.
