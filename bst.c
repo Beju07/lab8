@@ -6,9 +6,24 @@
   байрлалаас дээшхи өвөг эцгийн `len`, `height` утгууд өөрчлөгдөнө.
   Мод хоосон байсан бол `ptree->root` хаяг өөрчлөгдөж шинээр орсон оройг заана.
  */
+Elm *insert(Elm *p, int x)
+{
+
+
+    if (x < p->x)
+        p->L = insert(p->L, x);
+
+    else if (x > p->x)
+        p->R = insert(p->R, x);
+
+    update(p);
+
+    return p;
+}
+
 void bs_put(BST *ptree, int x)
 {
-        // Функцийг хэрэгжүүлнэ үү
+        ptree->root = insert(ptree->root, x);
 }
 
 /*
