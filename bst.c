@@ -201,7 +201,12 @@ int bs_rank(const BST *ptree, int x)
  */
 int bs_size(const BST *ptree, int x)
 {
-        // Функцийг хэрэгжүүлнэ үү
+    Elm *p = bs_get(ptree, x);
+
+    if (p == NULL)
+        return -1;
+
+    return p->len;
 }
 
 /*
@@ -228,6 +233,11 @@ Elm *bs_ceiling(const BST *ptree, int x)
  */
 int bs_height(const BST *ptree, int x)
 {
-        // Функцийг хэрэгжүүлнэ үү
+    Elm *p = bs_get(ptree, x);
+
+    if (p == NULL)
+        return -1;
+
+    return p->height;
 }
 
