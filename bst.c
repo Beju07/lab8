@@ -6,6 +6,27 @@
   байрлалаас дээшхи өвөг эцгийн `len`, `height` утгууд өөрчлөгдөнө.
   Мод хоосон байсан бол `ptree->root` хаяг өөрчлөгдөж шинээр орсон оройг заана.
  */
+int getlen(Elm *p) {
+        if(p==NULL)
+                return 0;
+        return p->len;
+}
+int getheight(Elm *p) {
+        if(p==NULL)
+                return 0;
+        return p->height;
+}
+int max(int a,int b){
+        if (a>b)
+                return a;
+        return b;
+}
+void uptade(Elm *p){
+        if (p==NULL)
+                return;
+        p->len=1+getlen(p->L)+getlen(p->R);
+        p->height=1+max(getheight(p->L),getheight(p->R));
+}
 Elm *insert(Elm *p, int x)
 {
 
@@ -109,24 +130,4 @@ int bs_height(const BST *ptree, int x)
 {
         // Функцийг хэрэгжүүлнэ үү
 }
-int getlen(Elm *p) {
-        if(p==NULL)
-                return 0;
-        return p->len;
-}
-int getheight(Elm *p) {
-        if(p==NULL)
-                return 0;
-        return p->height;
-}
-int max(int a,int b){
-        if (a>b)
-                return a;
-        return b;
-}
-void uptade(Elm *p){
-        if (p==NULL)
-                return;
-        p->len=1+getlen(p->L)+getlen(p->R);
-        p->height=1+max(getheight(p->L),getheight(p->R));
-}
+
