@@ -21,7 +21,7 @@ int max(int a,int b){
                 return a;
         return b;
 }
-void uptade(Elm *p){
+void update(Elm *p){
         if (p==NULL)
                 return;
         p->len=1+getlen(p->L)+getlen(p->R);
@@ -54,7 +54,18 @@ void bs_put(BST *ptree, int x)
  */
 Elm *bs_get(const BST *ptree, int x)
 {
-        // Функцийг хэрэгжүүлнэ үү
+         Elm *p = ptree->root;
+        while (p != NULL) {
+        if (x == p->x)
+            return p;
+
+        if (x < p->x)
+            p = p->L;
+        else
+            p = p->R;
+    }
+
+    return NULL;
 }
 
 /*
